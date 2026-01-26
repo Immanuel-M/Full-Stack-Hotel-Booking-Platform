@@ -37,8 +37,6 @@ HotelManagementSystem/
 │   │   ├── App.jsx
 │   │   └── App.css
 │   └── package.json
-├── Morris_Lab3_Report.docx          → APA formatted lab report
-└── README.md                        → This file
 ```
 
 ---

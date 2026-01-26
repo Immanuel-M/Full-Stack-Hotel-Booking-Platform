@@ -53,23 +53,23 @@ This layered approach ensures:
 ## 📸 Application Screenshots
 
 ### Database Schema & Sample Data
-![Booking Table Query](screenshots/booking_table.png)
+![Booking Query](screenshots/Booking_Query.png)
 *Normalized SQL Server database with foreign key relationships and sample booking data*
 
 ### User Interface - Data Entry Forms
-![Hotel Management Interface](screenshots/ui_forms.png)
+![React Frontend](screenshots/React-FrontEnd.png)
 *React-based forms for managing hotels, rooms, guests, and bookings with client-side validation*
 
 ### Booking Management & Display
-![Booking System](screenshots/booking_display.png)
+![React Frontend Bookings](screenshots/React-FrontEnd-Bookings.png)
 *Real-time booking display with Vite development server running*
 
 ### RESTful API Documentation
-![Swagger UI Overview](screenshots/swagger_overview.png)
+![Swagger Homepage](screenshots/Swagger-HomePage.png)
 *Interactive API documentation showing all available endpoints grouped by entity*
 
 ### API Response Example
-![Swagger Booking Response](screenshots/swagger_booking_response.png)
+![Swagger Input](screenshots/Swagger-Input.png)
 *GET /api/Booking endpoint showing JSON response structure with HTTP 200 status*
 
 ## 🛠️ Technology Stack
@@ -351,9 +351,7 @@ This project is available under the MIT License - see the [LICENSE](LICENSE) fil
 ## 👤 Author
 
 **Immanuel Morris**  
-Software Engineer | Full-Stack Developer
-
-**Currently seeking**: Full-time Software Engineering opportunities | Spring 2026 graduate from California State University, San Bernardino
+Software Engineer
 
 ---
 

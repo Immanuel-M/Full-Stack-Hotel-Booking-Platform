@@ -1,9 +1,4 @@
-# Lab 3: Hotel Management System
-
-**Author:** Immanuel Morris  
-**Course:** CSE 5720 – Database Systems  
-**Instructor:** Dr. Mudassar Ghazi  
-**Date:** December 1, 2025
+#Hotel Management System
 
 ---
 

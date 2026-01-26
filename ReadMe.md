@@ -307,24 +307,7 @@ The following screenshots demonstrate the complete functionality of the system. 
 
 ---
 
-## 10. Academic Integrity Statement
-
-I, **Immanuel Morris**, affirm that this project was completed independently by me for CSE 5720 – Database Systems. All code, documentation, and design decisions are my own work, completed in accordance with the course requirements and academic integrity policies.
-
-AI tools (Claude, ChatGPT) were used solely for:
-- Debugging syntax errors
-- Understanding ASP.NET Core and React concepts
-- Generating boilerplate code structures
-- Explaining technical documentation
-
-No AI-generated code was submitted without my understanding and modification. I take full responsibility for the functionality, correctness, and design of this system.
-
-**Signature:** Immanuel Morris  
-**Date:** December 1, 2025
-
----
-
-## 11. Troubleshooting
+## 10. Troubleshooting
 
 **If the backend fails to start:**
 - Verify SQL Server is running

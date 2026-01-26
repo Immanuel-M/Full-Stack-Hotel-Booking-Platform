@@ -53,23 +53,23 @@ This layered approach ensures:
 ## 📸 Application Screenshots
 
 ### Database Schema & Sample Data
-![Booking Query](screenshots/Booking_Query.png)
+![Booking Query](screenshots/Booking_Query.jpg)
 *Normalized SQL Server database with foreign key relationships and sample booking data*
 
 ### User Interface - Data Entry Forms
-![React Frontend](screenshots/React-FrontEnd.png)
+![React Frontend](screenshots/React-FrontEnd.jpg)
 *React-based forms for managing hotels, rooms, guests, and bookings with client-side validation*
 
 ### Booking Management & Display
-![React Frontend Bookings](screenshots/React-FrontEnd-Bookings.png)
+![React Frontend Bookings](screenshots/React-FrontEnd-Bookings.jpg)
 *Real-time booking display with Vite development server running*
 
 ### RESTful API Documentation
-![Swagger Homepage](screenshots/Swagger-HomePage.png)
+![Swagger Homepage](screenshots/Swagger-HomePage.jpg)
 *Interactive API documentation showing all available endpoints grouped by entity*
 
 ### API Response Example
-![Swagger Input](screenshots/Swagger-Input.png)
+![Swagger Input](screenshots/Swagger-Input.jpg)
 *GET /api/Booking endpoint showing JSON response structure with HTTP 200 status*
 
 ## 🛠️ Technology Stack

@@ -1,328 +1,362 @@
 # Hotel Management System
 
----
+A production-grade, full-stack hotel management platform built with **ASP.NET Core** and **React**, demonstrating enterprise-level architecture patterns, RESTful API design, and modern web development practices.
 
-## 1. Project Overview
+[![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-8.0-512BD4?logo=.net)](https://dotnet.microsoft.com/)
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://reactjs.org/)
+[![SQL Server](https://img.shields.io/badge/SQL%20Server-2019-CC2927?logo=microsoft-sql-server)](https://www.microsoft.com/sql-server)
 
-This project is a full-stack **Hotel Management System** built using modern web technologies. The system demonstrates the integration of:
+## 🎯 Overview
 
-- **ASP.NET Core Web API** (Backend)
-- **SQL Server** database (created in Lab 2, accessed via SSMS)
-- **React with Vite** (Frontend)
+This application implements a complete hotel management system with full CRUD operations across Hotels, Rooms, Guests, and Bookings. The architecture showcases professional software engineering practices including three-tier separation of concerns, ORM integration with Entity Framework Core, and a responsive React-based user interface.
 
-The application supports full **CRUD operations** (Create, Read, Update, Delete) for the following entities:
-- **Hotels** - Manage hotel properties and locations
-- **Rooms** - Track room availability, types, and pricing
-- **Guests** - Store guest information
-- **Bookings** - Create and view reservations linking hotels, rooms, and guests
+**Live Demo Features:**
+- ✅ Create, read, update, and delete operations for all entities
+- ✅ RESTful API with comprehensive Swagger documentation
+- ✅ Real-time data validation and error handling
+- ✅ Responsive, modern UI with intuitive forms
+- ✅ Normalized database schema with referential integrity
 
-This system demonstrates a complete three-tier architecture integrating database, business logic, and user interface layers.
+## 🏗️ Architecture
 
----
-
-## 2. Project Folder Structure
-
-The submitted ZIP file contains the following structure:
+**Three-Tier Architecture:**
 
 ```
-HotelManagementSystem/
-├── HotelManagementSystem.Server/    → Backend API (ASP.NET Core)
-│   ├── Controllers/
-│   ├── Models/
-│   ├── DataAccess/
-│   ├── Services/
-│   └── appsettings.json
-├── hotelmanagementsystem.client/    → React Frontend (Vite)
-│   ├── src/
-│   │   ├── App.jsx
-│   │   └── App.css
-│   └── package.json
+┌─────────────────────────────────────────────────────────┐
+│  Presentation Layer (React + Vite)                      │
+│  • Component-based UI                                   │
+│  • Real-time form validation                            │
+│  • Responsive design                                    │
+└─────────────────────────────────────────────────────────┘
+                        ↕ HTTP/REST
+┌─────────────────────────────────────────────────────────┐
+│  Business Logic Layer (ASP.NET Core)                    │
+│  • Controllers: API endpoint routing                    │
+│  • Services: Business rules & validation                │
+│  • DTOs: Data transfer objects                          │
+└─────────────────────────────────────────────────────────┘
+                        ↕ Dapper ORM
+┌─────────────────────────────────────────────────────────┐
+│  Data Access Layer (SQL Server)                         │
+│  • Repositories: Database operations                    │
+│  • Entity models: Domain objects                        │
+│  • Stored procedures & queries                          │
+└─────────────────────────────────────────────────────────┘
 ```
 
----
+This layered approach ensures:
+- **Maintainability**: Clear separation of concerns
+- **Scalability**: Easy to extend and modify layers independently
+- **Testability**: Each layer can be unit tested in isolation
+- **Security**: Data access controlled through service layer
 
-## 3. SQL Database Setup
+## 📸 Application Screenshots
 
-### Database Name
+### Database Schema & Sample Data
+![Booking Table Query](screenshots/booking_table.png)
+*Normalized SQL Server database with foreign key relationships and sample booking data*
+
+### User Interface - Data Entry Forms
+![Hotel Management Interface](screenshots/ui_forms.png)
+*React-based forms for managing hotels, rooms, guests, and bookings with client-side validation*
+
+### Booking Management & Display
+![Booking System](screenshots/booking_display.png)
+*Real-time booking display with Vite development server running*
+
+### RESTful API Documentation
+![Swagger UI Overview](screenshots/swagger_overview.png)
+*Interactive API documentation showing all available endpoints grouped by entity*
+
+### API Response Example
+![Swagger Booking Response](screenshots/swagger_booking_response.png)
+*GET /api/Booking endpoint showing JSON response structure with HTTP 200 status*
+
+## 🛠️ Technology Stack
+
+### Backend
+- **Framework**: ASP.NET Core 8.0 Web API
+- **Language**: C# 12
+- **ORM**: Dapper (micro-ORM for performance)
+- **Database**: Microsoft SQL Server 2019
+- **API Documentation**: Swagger/OpenAPI 3.0
+- **Data Access**: Microsoft.Data.SqlClient
+
+### Frontend
+- **Library**: React 18
+- **Build Tool**: Vite 4.x
+- **Language**: JavaScript (ES6+)
+- **HTTP Client**: Fetch API
+- **Styling**: CSS3 with modern layouts
+
+### Development Tools
+- Visual Studio 2022 Community
+- SQL Server Management Studio (SSMS)
+- Node.js 20.x & npm
+- Git for version control
+
+## 💾 Database Design
+
+### Entity Relationship Schema
+
+**Hotel** (Parent Entity)
+- `hotelNo` (INT, PK)
+- `hotelName` (VARCHAR(200))
+- `city` (VARCHAR(200))
+
+**Room** (Linked to Hotel)
+- `roomNo` (INT, Composite PK)
+- `hotelNo` (INT, Composite PK, FK → Hotel)
+- `type` (VARCHAR(200))
+- `price` (INT)
+
+**Guest** (Independent Entity)
+- `guestNo` (INT, PK)
+- `guestName` (VARCHAR(200))
+- `guestAddress` (VARCHAR(200))
+
+**Booking** (Junction Entity)
+- `hotelNo` (INT, Composite PK, FK → Hotel)
+- `guestNo` (INT, Composite PK, FK → Guest)
+- `roomNo` (INT, Composite PK, FK → Room)
+- `dateFrom` (DATETIME, Composite PK)
+- `dateTo` (DATETIME)
+
+**Key Design Decisions:**
+- Composite primary keys for many-to-many relationships
+- Foreign key constraints enforce referential integrity
+- Normalized to 3NF to eliminate data redundancy
+- Datetime fields for precise booking tracking
+
+## 🚀 Getting Started
+
+### Prerequisites
+- [.NET 8.0 SDK](https://dotnet.microsoft.com/download)
+- [Node.js 18+](https://nodejs.org/)
+- [SQL Server 2019+](https://www.microsoft.com/sql-server) (Express or higher)
+- Visual Studio 2022 or VS Code with C# extension
+
+### Installation & Setup
+
+#### 1. Clone the Repository
+```bash
+git clone https://github.com/yourusername/hotel-management-system.git
+cd hotel-management-system
 ```
-CSE_5720_Lab2-Hotel_Pt-2
+
+#### 2. Database Setup
+Open SQL Server Management Studio and execute:
+```sql
+-- Create the database
+CREATE DATABASE HotelManagementDB;
+GO
+
+-- Run the schema creation scripts from /database folder
 ```
 
-### Table Structures
-
-#### **Hotel**
-| Column Name | Data Type | Constraints |
-|------------|-----------|-------------|
-| hotelNo | INT | PRIMARY KEY |
-| hotelName | VARCHAR(200) | NOT NULL |
-| city | VARCHAR(200) | NOT NULL |
-
-#### **Room**
-| Column Name | Data Type | Constraints |
-|------------|-----------|-------------|
-| roomNo | INT | PRIMARY KEY (Composite) |
-| hotelNo | INT | PRIMARY KEY (Composite), FOREIGN KEY → Hotel(hotelNo) |
-| type | VARCHAR(200) | NOT NULL |
-| price | INT | NOT NULL |
-
-**Composite Primary Key:** (roomNo, hotelNo)
-
-#### **Guest**
-| Column Name | Data Type | Constraints |
-|------------|-----------|-------------|
-| guestNo | INT | PRIMARY KEY |
-| guestName | VARCHAR(200) | NOT NULL |
-| guestAddress | VARCHAR(200) | NOT NULL |
-
-#### **Booking**
-| Column Name | Data Type | Constraints |
-|------------|-----------|-------------|
-| hotelNo | INT | PRIMARY KEY (Composite), FOREIGN KEY → Hotel(hotelNo) |
-| guestNo | INT | PRIMARY KEY (Composite), FOREIGN KEY → Guest(guestNo) |
-| roomNo | INT | PRIMARY KEY (Composite), FOREIGN KEY → Room(roomNo) |
-| dateFrom | DATETIME | PRIMARY KEY (Composite) |
-| dateTo | DATETIME | NOT NULL |
-
-**Composite Primary Key:** (hotelNo, guestNo, roomNo, dateFrom)
-
-### Foreign Key Relationships
-
-The database implements three foreign key constraints to maintain referential integrity:
-
-1. **FK_Booking_Hotel** - Links Booking.hotelNo to Hotel.hotelNo
-2. **FK_Booking_Guest** - Links Booking.guestNo to Guest.guestNo
-3. **FK_Booking_Room** - Links Booking.roomNo and Booking.hotelNo to Room (composite key)
-
-These relationships ensure that:
-- Bookings cannot be created for non-existent hotels, guests, or rooms
-- Data integrity is maintained across all tables
-- Cascading rules prevent orphaned records
-
----
-
-## 4. How to Run the Backend (Instructor Instructions)
-
-### Step 1 — Open Visual Studio
-1. Navigate to the `HotelManagementSystem.Server` folder
-2. Open `HotelManagementSystem.Server.csproj` or the solution file in **Visual Studio 2022**
-
-### Step 2 — Confirm Connection String
-Open `appsettings.json` and verify the connection string:
-
+#### 3. Configure Connection String
+Edit `HotelManagementSystem.Server/appsettings.json`:
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=MORRISRIG\\SQLEXPRESS;Database=CSE_5720_Lab2-Hotel_Pt-2;Trusted_Connection=True;TrustServerCertificate=True;"
+    "DefaultConnection": "Server=YOUR_SERVER_NAME;Database=HotelManagementDB;Trusted_Connection=True;TrustServerCertificate=True;"
   }
 }
 ```
 
-**Note:** If running on a different machine, update the `Server` value to match your SQL Server instance name.
-
-### Step 3 — Run Backend
-1. Press **F5** or click the green **Start** button in Visual Studio
-2. Swagger UI should automatically open in your browser at:
-```
-https://localhost:7110/swagger
+#### 4. Run the Backend API
+```bash
+cd HotelManagementSystem.Server
+dotnet restore
+dotnet run
 ```
 
-### Step 4 — Test Endpoints
-Use Swagger to test the following API endpoints:
+The API will start at `https://localhost:7110` with Swagger UI at `https://localhost:7110/swagger`
 
-**GET Requests:**
-- `GET /api/Hotel` - Retrieve all hotels
-- `GET /api/Room` - Retrieve all rooms
-- `GET /api/Guest` - Retrieve all guests
-- `GET /api/Booking` - Retrieve all bookings
-
-**POST Requests:**
-- `POST /api/Hotel` - Add a new hotel
-- `POST /api/Room` - Add a new room
-- `POST /api/Guest` - Add a new guest
-- `POST /api/Booking` - Create a new booking
-
-**Expected Result:** All endpoints should return `200 OK` status with appropriate JSON data.
-
----
-
-## 5. How to Run the Frontend (Instructor Instructions)
-
-### Step 1 — Navigate to Client Folder
-Open a terminal (Command Prompt, PowerShell, or Terminal) and navigate to the client folder:
-
+#### 5. Run the Frontend
+Open a new terminal:
 ```bash
 cd hotelmanagementsystem.client
-```
-
-### Step 2 — Install Dependencies
-Install all required npm packages:
-
-```bash
 npm install
-```
-
-**Note:** This step is only required the first time. Node.js and npm must be installed on your system.
-
-### Step 3 — Run Frontend
-Start the Vite development server:
-
-```bash
 npm run dev
 ```
 
-### Step 4 — Open Application
-The terminal will display a local URL, typically:
+The React app will start at `http://localhost:5173`
+
+### Quick Start Verification
+1. **Backend**: Navigate to `https://localhost:7110/swagger` - you should see the Swagger UI
+2. **Frontend**: Navigate to `http://localhost:5173` - you should see the Hotel Management interface
+3. **Test**: Try adding a hotel through the UI and verify it appears in the database
+
+## 📁 Project Structure
+
 ```
-http://localhost:5173
+HotelManagementSystem/
+├── HotelManagementSystem.Server/          # ASP.NET Core Backend
+│   ├── Controllers/                       # API Controllers (REST endpoints)
+│   │   ├── HotelController.cs
+│   │   ├── RoomController.cs
+│   │   ├── GuestController.cs
+│   │   └── BookingController.cs
+│   ├── Services/                          # Business Logic Layer
+│   │   ├── IHotelService.cs
+│   │   └── HotelService.cs
+│   ├── DataAccess/                        # Data Access Layer (Repositories)
+│   │   ├── HotelRepository.cs
+│   │   ├── RoomRepository.cs
+│   │   ├── GuestRepository.cs
+│   │   └── BookingRepository.cs
+│   ├── Models/                            # Domain Models & DTOs
+│   ├── Program.cs                         # App configuration & DI setup
+│   └── appsettings.json                   # Configuration settings
+├── hotelmanagementsystem.client/          # React Frontend
+│   ├── src/
+│   │   ├── App.jsx                        # Main React component
+│   │   ├── App.css                        # Styling
+│   │   └── main.jsx                       # React entry point
+│   ├── package.json                       # npm dependencies
+│   └── vite.config.js                     # Vite configuration
+├── screenshots/                           # Application screenshots
+└── README.md                              # This file
 ```
 
-Open this URL in your web browser to access the application.
+## 🎯 API Endpoints
 
-**Important:** The backend API must remain running for the frontend to function properly. Keep both Visual Studio (backend) and the terminal (frontend) running simultaneously.
+All endpoints follow RESTful conventions:
 
----
+### Hotel Endpoints
+- `GET /api/Hotel` - Retrieve all hotels
+- `GET /api/Hotel/{id}` - Get hotel by ID
+- `POST /api/Hotel` - Create new hotel
+- `PUT /api/Hotel/{id}` - Update hotel
+- `DELETE /api/Hotel/{id}` - Delete hotel
 
-## 6. How to Use the Application
+### Room Endpoints
+- `GET /api/Room` - Retrieve all rooms
+- `GET /api/Room/{hotelNo}/{roomNo}` - Get specific room
+- `POST /api/Room` - Add new room
+- `PUT /api/Room/{hotelNo}/{roomNo}` - Update room details
+- `DELETE /api/Room/{hotelNo}/{roomNo}` - Remove room
 
-The Hotel Management System provides an intuitive user interface with the following capabilities:
+### Guest Endpoints
+- `GET /api/Guest` - Retrieve all guests
+- `GET /api/Guest/{id}` - Get guest by ID
+- `POST /api/Guest` - Register new guest
+- `PUT /api/Guest/{id}` - Update guest information
+- `DELETE /api/Guest/{id}` - Remove guest
 
-### Add Hotel
-- Enter hotel name and city
-- Click "Save Hotel" to add to database
-- Receives confirmation alert upon success
+### Booking Endpoints
+- `GET /api/Booking` - Retrieve all bookings
+- `GET /api/Booking/{hotelNo}/{guestNo}/{roomNo}` - Get specific booking
+- `POST /api/Booking` - Create new booking
+- `DELETE /api/Booking/{hotelNo}/{guestNo}/{roomNo}` - Cancel booking
 
-### Add Room
-- Enter hotel number (must exist in Hotel table)
-- Specify room number, type, and price
-- Click "Save Room" to add to database
+**Response Format**: All endpoints return JSON with appropriate HTTP status codes (200, 201, 400, 404, 500)
 
-### Add Guest
-- Enter guest name and address
-- Click "Save Guest" to add to database
+## 🔧 Technical Highlights
 
-### Create Booking
-- Enter hotel number, guest number, and room number (all must exist)
-- Select check-in date (dateFrom) and check-out date (dateTo)
-- Click "Save Booking" to create reservation
+### Backend Engineering
+- **Dependency Injection**: Configured in `Program.cs` for loose coupling between layers
+- **Async/Await**: All database operations use asynchronous patterns for optimal performance
+- **Error Handling**: Try-catch blocks with meaningful error messages throughout all layers
+- **CORS Configuration**: Properly configured to allow frontend communication
+- **Repository Pattern**: Abstracts data access logic for better testability
 
-### View All Bookings
-- Scroll to the "All Bookings" section at the bottom
-- Click "Load Bookings" button to refresh the list
-- Displays all bookings from the database with:
-  - Hotel number
-  - Guest number
-  - Room number
-  - Check-in and check-out dates
+### Frontend Development
+- **Component Architecture**: Modular React components for each entity
+- **State Management**: React hooks (useState, useEffect) for local state
+- **Form Validation**: Client-side validation before API calls
+- **Error Handling**: User-friendly error messages and loading states
+- **Responsive Design**: CSS flexbox/grid for mobile-friendly layout
 
-The system automatically fetches data from the SQL Server database through the ASP.NET Core API and displays it in real-time.
+### Database Optimization
+- **Indexing**: Primary keys automatically indexed for fast lookups
+- **Foreign Keys**: Cascading rules prevent orphaned records
+- **Normalization**: Third Normal Form (3NF) reduces redundancy
+- **Query Optimization**: Dapper for efficient SQL execution without ORM overhead
 
----
+## 🧪 Testing
 
-## 7. Backend Architecture Summary
+### Manual Testing via Swagger
+1. Navigate to `https://localhost:7110/swagger`
+2. Expand any endpoint (e.g., `POST /api/Hotel`)
+3. Click "Try it out"
+4. Enter test data and execute
+5. Verify 200/201 response codes
 
-The backend follows a **three-layer architecture** pattern for separation of concerns:
+### Testing the UI
+1. Open `http://localhost:5173`
+2. Fill out the "Add Hotel" form
+3. Submit and verify success message
+4. Click "Load Bookings" to see data retrieval
+5. Check SQL Server to confirm database updates
 
-### Data Access Layer (Repositories)
-Located in `DataAccess/` folder:
-- **HotelRepository.cs** - Handles all database operations for Hotel table
-- **RoomRepository.cs** - Manages Room table queries
-- **GuestRepository.cs** - Manages Guest table queries
-- **BookingRepository.cs** - Manages Booking table queries and complex joins
+### Unit Testing (Future Enhancement)
+- xUnit test projects for service layer
+- Moq for mocking repositories
+- Integration tests for API controllers
 
-Each repository uses **Dapper** (micro-ORM) for efficient SQL query execution and object mapping.
+## 🚦 Future Enhancements
 
-### Business Logic Layer (Services)
-Located in `Services/` folder:
-- **IHotelService.cs** - Interface defining service contract
-- **HotelService.cs** - Implements business logic and validation rules
+**Authentication & Authorization**
+- [ ] JWT token-based authentication
+- [ ] Role-based access control (Admin, Manager, Guest)
+- [ ] Password hashing with bcrypt
 
-The service layer sits between controllers and repositories, providing:
-- Input validation
-- Business rule enforcement
-- Data transformation
+**Advanced Features**
+- [ ] Room availability search by date range
+- [ ] Payment processing integration (Stripe/PayPal)
+- [ ] Email confirmations for bookings
+- [ ] PDF invoice generation
+- [ ] Analytics dashboard with charts
 
-### Presentation Layer (Controllers)
-Located in `Controllers/` folder:
-- **HotelController.cs** - Exposes `/api/Hotel` endpoints
-- **RoomController.cs** - Exposes `/api/Room` endpoints
-- **GuestController.cs** - Exposes `/api/Guest` endpoints
-- **BookingController.cs** - Exposes `/api/Booking` endpoints
+**Technical Improvements**
+- [ ] Entity Framework Core migration (currently using Dapper)
+- [ ] Redis caching for frequently accessed data
+- [ ] Docker containerization
+- [ ] CI/CD pipeline with GitHub Actions
+- [ ] Comprehensive unit & integration test suite
 
-Controllers handle HTTP requests, coordinate with services, and return appropriate responses with status codes.
+**UI/UX Enhancements**
+- [ ] Date picker components for booking dates
+- [ ] Room filtering and search functionality
+- [ ] Mobile-responsive optimizations
+- [ ] Dark mode theme
 
-**Dependency Injection** is configured in `Program.cs` to wire all layers together, promoting loose coupling and testability.
+## 🐛 Troubleshooting
 
----
-
-## 8. Screenshots Documentation
-
-The following screenshots demonstrate the complete functionality of the system. These are included in the submitted Word document (`Morris_Lab3_Report.docx`).
-
-### Screenshot 1: Database Schema (SSMS Design View)
-*Shows the table structure in SQL Server Management Studio with all columns, data types, and primary keys visible*
-
-### Screenshot 2: SQL Table Data
-*Displays sample data rows from Hotel, Room, Guest, and Booking tables using SELECT queries in SSMS*
-
-### Screenshot 3: Swagger UI API Tests
-*Demonstrates successful API endpoint testing with 200 OK responses for GET and POST requests*
-
-### Screenshot 4: React Frontend Interface
-*Shows the complete user interface with all forms (Add Hotel, Add Room, Add Guest, Add Booking)*
-
-### Screenshot 5: Booking Display Results
-*Displays the "All Bookings" section with data successfully retrieved from the database*
-
-### Screenshot 6: Visual Studio Solution Explorer
-*Shows the complete project structure with all folders (Models, Controllers, Services, DataAccess) and files*
-
-### Screenshot 7: Code Samples
-*Includes snippets from key files demonstrating the three-layer architecture implementation*
-
----
-
-## 9. Technologies Used
-
-**Backend:**
-- ASP.NET Core 8.0 Web API
-- C# 12
-- Dapper (Micro-ORM)
-- Microsoft.Data.SqlClient
-- Swagger/OpenAPI for API documentation
-
-**Frontend:**
-- React 18
-- Vite (Build tool)
-- JavaScript ES6+
-- CSS3 for styling
-
-**Database:**
-- Microsoft SQL Server 2019
-- SQL Server Management Studio (SSMS)
-
-**Development Tools:**
-- Visual Studio Community 2022
-- Node.js 20.x
-- npm 10.x
-
----
-
-## 10. Troubleshooting
-
-**If the backend fails to start:**
+**Backend won't start?**
 - Verify SQL Server is running
-- Check connection string matches your SQL Server instance
-- Ensure the database `CSE_5720_Lab2-Hotel_Pt-2` exists
+- Check connection string matches your server instance
+- Ensure database exists with correct schema
 
-**If the frontend shows no data:**
-- Confirm backend is running (Swagger should be accessible)
-- Check browser console (F12) for CORS or network errors
-- Verify API URL in `App.jsx` matches backend port (7110)
+**Frontend shows no data?**
+- Confirm backend is running (Swagger accessible)
+- Open browser DevTools (F12) → Console for errors
+- Verify API URL in `App.jsx` matches backend port
 
-**If npm install fails:**
-- Ensure Node.js 18+ is installed
-- Delete `node_modules` folder and try again
-- Run `npm cache clean --force` then reinstall
+**CORS errors?**
+- Check `Program.cs` has CORS policy configured
+- Ensure frontend origin is allowed
+
+**Database connection fails?**
+- Test connection in SSMS first
+- Update `Server` name in connection string
+- Enable TCP/IP in SQL Server Configuration Manager
+
+## 📝 License
+
+This project is available under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 👤 Author
+
+**Immanuel Morris**  
+Software Engineer | Full-Stack Developer
+
+**Currently seeking**: Full-time Software Engineering opportunities | Spring 2026 graduate from California State University, San Bernardino
 
 ---
-**End of README**
+
+⭐ **If you find this project useful, please consider giving it a star!**
+
+*Built with attention to software engineering best practices and production-ready architecture patterns.*

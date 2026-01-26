@@ -342,16 +342,4 @@ No AI-generated code was submitted without my understanding and modification. I 
 - Run `npm cache clean --force` then reinstall
 
 ---
-
-## 12. Contact Information
-
-**Student:** Immanuel Morris  
-**Course:** CSE 5720 – Database Systems  
-**Institution:** California State University, San Bernardino  
-**Semester:** Fall 2025
-
-For questions regarding this project, please contact through the course Canvas page.
-
----
-
 **End of README**

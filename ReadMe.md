@@ -1,6 +1,6 @@
 # Hotel Management System
 
-A production-grade, full-stack hotel management platform built with **ASP.NET Core** and **React**, demonstrating enterprise-level architecture patterns, RESTful API design, and modern web development practices.
+A full-stack hotel management platform built with **ASP.NET Core** and **React**, demonstrating enterprise-level architecture patterns, RESTful API design, and modern web development practices.
 
 [![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-8.0-512BD4?logo=.net)](https://dotnet.microsoft.com/)
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://reactjs.org/)

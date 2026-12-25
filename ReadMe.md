@@ -140,8 +140,8 @@ This layered approach ensures:
 
 #### 1. Clone the Repository
 ```bash
-git clone https://github.com/yourusername/hotel-management-system.git
-cd hotel-management-system
+git clone https://github.com/Immanuel-M/Full-Stack-Hotel-Booking-Platform.git
+cd Full-Stack-Hotel-Booking-Platform
 ```
 
 #### 2. Database Setup
